@@ -1,0 +1,31 @@
+@startuml v1
+class PizzaStore{
+    + orderPizza(String)
+}
+
+abstract Pizza{
+    + prepare()
+    + bake()
+    + cut()
+    + box()
+}
+
+class CheesePizza{
+    + prepare()
+}
+
+class GreekPizza{
+    + prepare()
+}
+
+class PepperoniPizza{
+    + prepare()
+}
+
+Pizza <|-- CheesePizza
+Pizza <|-- GreekPizza
+Pizza <|-- PepperoniPizza
+
+PizzaStore ..> Pizza : <<create>>
+
+@enduml

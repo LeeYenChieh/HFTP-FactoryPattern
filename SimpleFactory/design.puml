@@ -1,0 +1,37 @@
+@startuml simple factory
+class PizzaStore{
+    + pizzaFactory: PizzaFactory
+    + orderPizza(String)
+}
+
+class PizzaFactory{
+    + createPizza(String)
+}
+
+abstract Pizza{
+    + prepare()
+    + bake()
+    + cut()
+    + box()
+}
+
+class CheesePizza{
+    + prepare()
+}
+
+class GreekPizza{
+    + prepare()
+}
+
+class PepperoniPizza{
+    + prepare()
+}
+
+Pizza <|-- CheesePizza
+Pizza <|-- GreekPizza
+Pizza <|-- PepperoniPizza
+
+PizzaFactory ..> Pizza : <<create>>
+PizzaStore --> PizzaFactory
+
+@enduml
