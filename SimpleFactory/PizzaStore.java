@@ -1,3 +1,5 @@
+package SimpleFactory;
+
 public class PizzaStore {
 
     PizzaFactory pizzaFactory;

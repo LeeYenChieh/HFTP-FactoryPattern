@@ -1,3 +1,5 @@
+package Factory;
+
 public class NYPizzaStore extends PizzaStore {
     public NYPizzaStore(){}
 

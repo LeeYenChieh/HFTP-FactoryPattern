@@ -1,0 +1,39 @@
+@startuml Decorator
+class CashContext{
+    + cashSuper: CashSuper
+    + setCashSuper(CashSuper)
+    + getResult(price, num): Float
+}
+
+interface ISale{
+    + getResult(price, num): Float
+}
+
+class CashNormal{
+    + getResult(price, num): Float
+}
+
+class CashSuper{
+    + getResult(price, num): Float
+}
+
+
+class CashReturn{
+    + condition: Float
+    + reture: Float
+    + getResult(price, num): Float
+}
+
+class CashRebate{
+    + rebate: Float
+    + getResult(price, num): Float
+}
+
+ISale  <|.. CashNormal
+ISale <|.. CashSuper
+CashSuper <|-- CashReturn
+CashSuper <|-- CashRebate
+
+CashContext -> ISale
+
+@enduml

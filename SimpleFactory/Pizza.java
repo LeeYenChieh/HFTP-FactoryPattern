@@ -1,3 +1,5 @@
+package SimpleFactory;
+
 public abstract class Pizza {
 
     public Pizza(){}
